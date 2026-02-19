@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 8%;
+    --foreground: 40 30% 95%;
+    --card: 30 15% 12%;
+    --card-foreground: 40 30% 95%;
+    --popover: 30 15% 10%;
+    --popover-foreground: 40 30% 95%;
+    --primary: 43 74% 49%;
+    --primary-foreground: 30 20% 8%;
+    --secondary: 30 10% 18%;
+    --secondary-foreground: 40 30% 95%;
+    --muted: 30 10% 20%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 43 74% 49%;
+    --accent-foreground: 30 20% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 10% 25%;
+    --input: 30 10% 20%;
+    --ring: 43 74% 49%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600;
+  }
+  .gold-gradient {
+    @apply bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600;
+  }
+  .glass-effect {
+    @apply bg-black/40 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(30 20% 8%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(43 74% 35%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(43 74% 45%);
+}
